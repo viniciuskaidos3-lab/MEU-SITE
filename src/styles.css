@@ -328,3 +328,12 @@ html:has(.lightbox[open]){overflow:hidden}
 @media(max-width:700px){.gallery-highlight{font-size:24px}.lightbox{padding:64px 12px 88px}.lightbox-figure img{max-height:calc(100dvh - 200px)}.lightbox-prev,.lightbox-next{top:auto;bottom:20px;transform:none}.lightbox-prev{left:calc(50% - 60px)}.lightbox-next{right:calc(50% - 60px)}}
 /* Celular: botão de conversa acima do selo da Netlify (fixo no canto inferior) */
 @media(max-width:700px){.concierge{bottom:78px}.chat-panel{height:min(570px,calc(100dvh - 170px))}.footer{padding-bottom:165px}}
+/* Caixa "Vamos conversar": cor de destaque do kit para atrair o clique */
+.chat-hint{position:relative;display:block;text-align:left;background:var(--accent-bright);color:var(--on-accent);border:2px solid #f7f1e7;border-radius:6px;padding:11px 16px;box-shadow:0 8px 26px #1d191659,0 0 0 1px #a95f17;cursor:pointer;animation:enter .8s .5s both,hint-nudge 6s 3s infinite;transition:background .2s}
+.chat-hint:hover{background:#f88a1c}
+.chat-hint::before{content:'';position:absolute;left:-9px;top:50%;width:14px;height:14px;background:inherit;border-left:2px solid #f7f1e7;border-bottom:2px solid #f7f1e7;transform:translateY(-50%) rotate(45deg);border-radius:0 0 0 3px}
+.chat-hint>span{display:block;position:relative;color:var(--on-accent);font-weight:700;letter-spacing:2px}
+.chat-hint>.chat-hint-text{margin-top:4px;font-size:var(--support-size);font-weight:500;letter-spacing:0;line-height:1.45}
+@keyframes hint-nudge{0%,86%,100%{transform:none}90%{transform:translateX(5px)}94%{transform:translateX(-2px)}97%{transform:translateX(2px)}}
+@media(min-width:701px){.chat-hint{max-width:280px}}
+.chat-launcher{border:2px solid #f7f1e7;box-shadow:0 6px 22px #1d191666}
