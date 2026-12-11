@@ -7,6 +7,7 @@ import '../styles.css'
 
 const siteName = copy.pt.pageTitle
 const siteDescription = copy.pt.pageDescription
+const shareImage = `${__SITE_URL__}/og-image.jpg`
 
 export const Route = createRootRoute({
   head: () => ({
@@ -46,8 +47,32 @@ export const Route = createRootRoute({
         content: 'website',
       },
       {
+        property: 'og:locale',
+        content: 'pt_BR',
+      },
+      {
+        property: 'og:image',
+        content: shareImage,
+      },
+      {
+        property: 'og:image:width',
+        content: '1200',
+      },
+      {
+        property: 'og:image:height',
+        content: '630',
+      },
+      {
+        property: 'og:image:alt',
+        content: copy.pt.shareImageAlt,
+      },
+      {
         name: 'twitter:card',
         content: 'summary_large_image',
+      },
+      {
+        name: 'twitter:image',
+        content: shareImage,
       },
     ],
   }),

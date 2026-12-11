@@ -4,6 +4,7 @@ import { ArrowDown, ArrowRight, ArrowUpRight, Boxes, Check, ClipboardList, Gradu
 import { copy, type Language } from '@/data/copy'
 import { Concierge } from '@/components/Concierge'
 import { Lightbox, type LightboxPhoto } from '@/components/Lightbox'
+import { photo, photoSet } from '@/lib/photo'
 
 export const Route = createFileRoute('/')({ component: Home })
 
@@ -38,7 +39,7 @@ const photoFiles = {
   interlude: [{ file: 'croquetes-dourados.jpg', width: 1800, height: 1212 }, { file: 'doce-recheado.jpg', width: 1200, height: 1800 }],
 } satisfies Record<string, PhotoSource[]>
 type PhotoSet = keyof typeof photoFiles
-const image = (file: string, width: number) => `/.netlify/images?url=/img/${file}&w=${width}&fm=webp&q=80`
+const image = photo
 
 export function Brand({ light = false }: { light?: boolean }) {
   return <a className={`brand ${light ? 'brand-light' : ''}`} href="#top" aria-label={brandName}>
@@ -155,7 +156,7 @@ function Home() {
         <div className="hero-visual">
           <div className="portrait-backdrop" />
           <div className="portrait-frame">
-            <button {...zoom('portrait', 0)}><img src="/.netlify/images?url=/img/chef-ferreira.jpg&w=850&fm=webp&q=85" srcSet="/.netlify/images?url=/img/chef-ferreira.jpg&w=450&fm=webp&q=85 450w, /.netlify/images?url=/img/chef-ferreira.jpg&w=850&fm=webp&q=85 850w" sizes="(max-width: 700px) 85vw, 420px" alt={content.portraitAlt} width="1066" height="1600" fetchPriority="high" />{zoomIcon}</button>
+            <button {...zoom('portrait', 0)}><img src={photo('chef-ferreira.jpg', 800)} srcSet={photoSet('chef-ferreira.jpg', [480, 800, 1200])} sizes="(max-width: 700px) 85vw, 420px" alt={content.portraitAlt} width="1066" height="1600" fetchPriority="high" />{zoomIcon}</button>
           </div>
           <div className="chef-stamp" aria-label={content.stamp}>
             <svg viewBox="0 0 120 120" aria-hidden="true"><defs><path id="stamp-circle" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0" /></defs><text><textPath href="#stamp-circle" textLength="273">{content.stamp} • {content.stamp} • </textPath></text></svg>
@@ -210,7 +211,7 @@ function Home() {
 
       <section id="about" className="about-section">
         <div className="about-inner container">
-          <div className="about-photos"><button {...zoom('about', 0)}><img className="about-main-photo" src={image('chef-gestao.jpg', 800)} alt={content.actionAlt} width="1060" height="1600" loading="lazy" />{zoomIcon}</button><div className="about-photo-note"><Sparkles size={22} /><span>{content.aboutPhotoNote}</span></div></div>
+          <div className="about-photos"><button {...zoom('about', 0)}><img className="about-main-photo" src={image('chef-gestao.jpg', 800)} srcSet={photoSet('chef-gestao.jpg', [480, 800, 1200])} sizes="(max-width: 700px) 90vw, 40vw" alt={content.actionAlt} width="1060" height="1600" loading="lazy" />{zoomIcon}</button><div className="about-photo-note"><Sparkles size={22} /><span>{content.aboutPhotoNote}</span></div></div>
           <div className="about-copy"><p className="eyebrow">02 / {content.aboutLabel}</p><h2>{content.aboutTitle}<br /><em>{content.aboutItalic}</em></h2><p className="about-lead">{content.aboutLead}</p>{content.aboutBody.map(paragraph => <p key={paragraph}>{paragraph}</p>)}<blockquote>“{content.quote}”</blockquote><span className="signature">V. Ferreira</span><a className="text-link light-link" href={instagram} target="_blank" rel="noopener noreferrer">{content.follow}<Instagram size={17} /></a></div>
         </div>
       </section>
@@ -218,7 +219,7 @@ function Home() {
       <section id="approach" className="approach container section-padding">
         <div className="section-heading"><p className="eyebrow">03 / {content.approachLabel}</p><div><h2>{content.approachTitle}<br /><em>{content.approachItalic}</em></h2><p className="section-intro">{content.approachIntro}</p></div></div>
         <div className="steps">{content.steps.map((step, index) => <article key={step.title}><div className="step-number">0{index + 1}<ArrowRight size={24} /></div><h3>{step.title}</h3><p>{step.description}</p></article>)}</div>
-        <div className="kitchen-journal"><div className="journal-heading"><span className="eyebrow">{content.journalLabel}</span><span className="handwritten">{content.journalNote}</span></div><div className="journal-grid"><figure><button {...zoom('journal', 0)}><img src={image('chef-orientando.jpg', 700)} alt={content.teamAlt} width="1060" height="1600" loading="lazy" />{zoomIcon}</button><figcaption>{content.journalCaptions[0]}<span>01</span></figcaption></figure><figure><button {...zoom('journal', 1)}><img src={image('treinamento-equipe.jpg', 900)} alt={content.collaborationAlt} width="1600" height="1060" loading="lazy" />{zoomIcon}</button><figcaption>{content.journalCaptions[1]}<span>02</span></figcaption></figure><div className="journal-message"><Sparkles size={40} strokeWidth={1} /><p>{content.journalMessage}</p><span>Ferreira</span></div></div></div>
+        <div className="kitchen-journal"><div className="journal-heading"><span className="eyebrow">{content.journalLabel}</span><span className="handwritten">{content.journalNote}</span></div><div className="journal-grid"><figure><button {...zoom('journal', 0)}><img src={image('chef-orientando.jpg', 800)} srcSet={photoSet('chef-orientando.jpg', [480, 800, 1200])} sizes="(max-width: 850px) 45vw, 30vw" alt={content.teamAlt} width="1060" height="1600" loading="lazy" />{zoomIcon}</button><figcaption>{content.journalCaptions[0]}<span>01</span></figcaption></figure><figure><button {...zoom('journal', 1)}><img src={image('treinamento-equipe.jpg', 800)} srcSet={photoSet('treinamento-equipe.jpg', [480, 800, 1200])} sizes="(max-width: 850px) 45vw, 30vw" alt={content.collaborationAlt} width="1600" height="1060" loading="lazy" />{zoomIcon}</button><figcaption>{content.journalCaptions[1]}<span>02</span></figcaption></figure><div className="journal-message"><Sparkles size={40} strokeWidth={1} /><p>{content.journalMessage}</p><span>Ferreira</span></div></div></div>
       </section>
 
       <div className="photo-interlude container">
